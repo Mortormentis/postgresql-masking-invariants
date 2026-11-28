@@ -1,0 +1,1 @@
+rule_id,intervention,object_id,before_violations,injected_violations,after_rollback_violations,summary_before_violations,summary_injected_violations,summary_after_rollback_violations,SQLSTATE,result,diagnostic

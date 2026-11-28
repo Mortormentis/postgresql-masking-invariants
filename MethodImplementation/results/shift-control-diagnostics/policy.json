@@ -1,0 +1,122 @@
+{
+  "candidate_key": "BLAKE2b-128(seed|field|id|attempt), big-endian, остаток по размеру диапазона",
+  "row_order": "id по возрастанию",
+  "target_columns": {
+    "customers": [
+      "full_name",
+      "email",
+      "phone",
+      "birth_date",
+      "age_years"
+    ],
+    "accounts": [
+      "opened_at",
+      "initial_balance",
+      "balance"
+    ],
+    "orders": [
+      "opened_at",
+      "closed_at",
+      "total"
+    ],
+    "payments": [
+      "amount"
+    ],
+    "transactions": [
+      "occurred_at",
+      "amount"
+    ]
+  },
+  "formats_and_ranges": {
+    "customers.full_name": "Клиент Тестовый {12 десятичных цифр}",
+    "customers.email": "client{9 десятичных цифр}@mask.invalid",
+    "customers.phone": "+7000{7 десятичных цифр}",
+    "customers.birth_date": [
+      "1940-01-01",
+      "2007-12-31"
+    ],
+    "customers.age_years": [
+      18,
+      86
+    ],
+    "accounts.opened_at,orders.opened_at,orders.closed_at": [
+      "2015-01-01",
+      "2026-10-31"
+    ],
+    "transactions.occurred_at": [
+      "2015-01-01T00:00:00+00:00",
+      "2026-10-31T23:59:59+00:00"
+    ],
+    "money_mills_inclusive": {
+      "accounts.initial_balance": [
+        0,
+        10000000
+      ],
+      "accounts.balance": [
+        -2000000,
+        20000000
+      ],
+      "orders.total": [
+        0,
+        20000000
+      ],
+      "payments.amount": [
+        0,
+        5000000
+      ],
+      "transactions.amount": [
+        -2000000,
+        2000000
+      ]
+    },
+    "money_rounding": "До 0.01, на середине от нуля. Хранение NUMERIC(14,2)."
+  },
+  "required_changes": {
+    "customers": [
+      "full_name",
+      "email",
+      "phone"
+    ]
+  },
+  "s3_required_shifts": {
+    "accounts": [
+      "opened_at"
+    ],
+    "orders": [
+      "opened_at",
+      "closed_at"
+    ],
+    "transactions": [
+      "occurred_at"
+    ]
+  },
+  "source_matches": "Совпадения допустимы в остальных целевых полях. NULL в closed_at сохраняется. При совпадении ФИО или телефона номер увеличивается на один по модулю диапазона. Все стратегии отклоняют свой исходный email, S2/S3 также исключают все исходные и уже выбранные email.",
+  "email_attempt_limit_including_first": 16,
+  "s3_shift_days": [
+    [
+      -365,
+      -1
+    ],
+    [
+      1,
+      365
+    ]
+  ],
+  "s3_shift_selection": "По исходным значениям всей группы пересекаются допустимые целые дни в пределах общих включительных границ. Для счетов учтены операции всех статусов и полное время в UTC. Ноль исключается. Индекс в упорядоченном списке выбирается по seed, ключу orders.shift_days или accounts.shift_days и id. Пустой список приводит к откату.",
+  "s3_rules": {
+    "I1": "Единый ненулевой сдвиг дат заказа в целых днях.",
+    "I2": "Итог paid_closed из записанных платежей posted, пустая сумма равна нулю.",
+    "I4": "Единый ненулевой сдвиг даты счёта и времени его операций в днях UTC.",
+    "I5": "Полные годы на 2026-01-01 по новой дате рождения.",
+    "I6": "Начальный остаток плюс записанные операции posted со знаком."
+  },
+  "s3_manual_rule_count": 5,
+  "control_rule_I3": "Общая политика сохраняет заполненность closed_at во всех стратегиях.",
+  "s3_year_reference": "2026-01-01",
+  "mask_seeds": [
+    20261124,
+    20261125,
+    20261126
+  ],
+  "independent_shift_key": "BLAKE2b-128(seed|table.column.shift_days|id|0), остаток по числу допустимых дней группы"
+}

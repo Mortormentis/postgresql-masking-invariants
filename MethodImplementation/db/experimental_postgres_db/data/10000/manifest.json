@@ -1,0 +1,129 @@
+{
+  "generator_version": "2.2.0",
+  "seed": 42,
+  "orders_requested": 10000,
+  "age_as_of_date": "2026-01-01",
+  "data_snapshot_date": "2026-10-31",
+  "timezone_for_transactions": "UTC",
+  "python_version": "3.13.5",
+  "row_counts": {
+    "customers": 5000,
+    "accounts": 5000,
+    "orders": 10000,
+    "payments": 20000,
+    "transactions": 15000
+  },
+  "order_status_counts": {
+    "cancelled": 1000,
+    "closed": 2000,
+    "open": 4000,
+    "paid_closed": 3000
+  },
+  "payment_status_counts": {
+    "cancelled": 4021,
+    "pending": 6406,
+    "posted": 9573
+  },
+  "transaction_status_counts": {
+    "cancelled": 1500,
+    "pending": 1500,
+    "posted": 12000
+  },
+  "data_diversity": {
+    "unique_full_names": 4930,
+    "unique_emails": 5000,
+    "unique_phones": 5000,
+    "email_templates": {
+      "client_reference": 588,
+      "hex_alias": 414,
+      "initial_surname": 316,
+      "name_dot": 485,
+      "name_underscore": 362,
+      "numeric_alias": 418,
+      "random_alias": 664,
+      "service_alias": 467,
+      "surname_first_digits": 303,
+      "tagged_alias": 534,
+      "word_pair": 449
+    },
+    "email_domains": {
+      "bk.ru": 386,
+      "gmail.com": 382,
+      "gmx.com": 350,
+      "hotmail.com": 363,
+      "icloud.com": 357,
+      "live.com": 395,
+      "mail.ru": 405,
+      "outlook.com": 385,
+      "proton.me": 401,
+      "rambler.ru": 389,
+      "ya.ru": 358,
+      "yahoo.com": 386,
+      "yandex.ru": 443
+    },
+    "phone_formats": {
+      "dotted": 811,
+      "e164": 847,
+      "hyphenated": 812,
+      "mixed": 871,
+      "parentheses": 840,
+      "spaced": 819
+    },
+    "customers_without_accounts": 1810,
+    "customers_with_multiple_accounts": 1306,
+    "accounts_without_transactions": 500,
+    "accounts_without_posted_transactions": 625,
+    "orders_with_one_payment": 2000,
+    "orders_with_two_payments": 6000,
+    "orders_with_three_payments": 2000,
+    "orders_with_zero_total": 100,
+    "orders_with_minimum_total_0_01": 101,
+    "posted_transactions_positive": 5698,
+    "posted_transactions_negative": 5729,
+    "posted_transactions_zero": 573,
+    "accounts_balance_increased": 2181,
+    "accounts_balance_decreased": 2142,
+    "accounts_balance_unchanged": 677,
+    "customers_with_february_29_birthdays": 52,
+    "transactions_on_account_opening_date": 813,
+    "account_or_order_boundary_dates_present": 825
+  },
+  "invariants_before_export": {
+    "I1": {
+      "applicable": 5000,
+      "violations": 0
+    },
+    "I2": {
+      "applicable": 3000,
+      "violations": 0
+    },
+    "I3": {
+      "applicable": 5000,
+      "violations": 0
+    },
+    "I4": {
+      "applicable": 12000,
+      "violations": 0
+    },
+    "I5": {
+      "applicable": 5000,
+      "violations": 0
+    },
+    "I6": {
+      "applicable": 5000,
+      "violations": 0
+    }
+  },
+  "notes": [
+    "All records are synthetic. Email local parts are generated; familiar public provider domains are used only for realism. Never send messages to these records because an address could coincidentally exist.",
+    "Phone numbers are artificial random test strings; they are not verified or intended for calling.",
+    "DATA-06 includes accounts with no transaction rows and accounts with only pending/cancelled rows, i.e. no posted operation.",
+    "I1 applies to completed orders with non-NULL closed_at; I3 checks missing closed_at separately.",
+    "I2 applies to paid_closed orders and sums only posted payments.",
+    "I4 and I6 count only posted transactions.",
+    "I5 is calculated as of 2026-01-01; Feb-29 birthdays are treated as March 1 in non-leap years.",
+    "The synthetic operational dataset is a snapshot as of 2026-10-31; generated orders/transactions do not occur after this date.",
+    "All money is generated as integer kopecks and exported with two decimals for PostgreSQL NUMERIC.",
+    "The same seed, generator version and Python random implementation reproduce the same output."
+  ]
+}

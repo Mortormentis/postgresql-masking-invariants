@@ -1,0 +1,11 @@
+run_id,reference_id,block_id,dataset_size,data_seed,mask_seed,repeat,strategy,execution_order,parent_s2_run_id,rule,boundary_count,eligible_count,boundary_percent,status,reason
+base-1000,base-1000,1000-data42,1000,42,N/A,N/A,reference,N/A,N/A,I1,6,500,1.2000,measured,N/A
+base-1000,base-1000,1000-data42,1000,42,N/A,N/A,reference,N/A,N/A,I4,66,1200,5.5000,measured,N/A
+1000-r01-S1,base-1000,1000-data42-mask20261124,1000,42,20261124,1,S1,1,N/A,I1,0,500,0.0000,measured,N/A
+1000-r01-S1,base-1000,1000-data42-mask20261124,1000,42,20261124,1,S1,1,N/A,I4,0,1200,0.0000,measured,N/A
+1000-r01-S2,base-1000,1000-data42-mask20261124,1000,42,20261124,1,S2,2,N/A,I1,0,500,0.0000,measured,N/A
+1000-r01-S2,base-1000,1000-data42-mask20261124,1000,42,20261124,1,S2,2,N/A,I4,0,1200,0.0000,measured,N/A
+1000-r01-S3,base-1000,1000-data42-mask20261124,1000,42,20261124,1,S3,3,N/A,I1,6,500,1.2000,measured,N/A
+1000-r01-S3,base-1000,1000-data42-mask20261124,1000,42,20261124,1,S3,3,N/A,I4,66,1200,5.5000,measured,N/A
+1000-r01-S2R,base-1000,1000-data42-mask20261124,1000,42,20261124,1,S2R,4,1000-r01-S2,I1,254,500,50.8000,measured,N/A
+1000-r01-S2R,base-1000,1000-data42-mask20261124,1000,42,20261124,1,S2R,4,1000-r01-S2,I4,646,1200,53.8333,measured,N/A

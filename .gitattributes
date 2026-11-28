@@ -1,0 +1,2 @@
+# Keep fixture and experiment hashes stable in checkouts and source archives.
+MethodImplementation/** -text

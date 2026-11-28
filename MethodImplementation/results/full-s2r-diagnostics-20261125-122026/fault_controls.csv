@@ -1,0 +1,8 @@
+rule_id,intervention,object_id,before_violations,injected_violations,after_rollback_violations,summary_before_violations,summary_injected_violations,summary_after_rollback_violations,SQLSTATE,result,diagnostic
+I1,Дата закрытия за день до открытия,1,0,1,0,0,1,0,N/A,PASS,N/A
+I2,Итог оплаченного заказа увеличен на 0.01,1,0,1,0,0,1,0,N/A,PASS,N/A
+I3,У завершённого заказа удалена дата закрытия,1,0,1,0,0,1,0,N/A,PASS,N/A
+I4,Проведённая операция за секунду до открытия счёта,1,0,1,0,0,1,0,N/A,PASS,N/A
+I5,Возраст клиента увеличен на год,1,0,1,0,0,1,0,N/A,PASS,N/A
+I6,Текущий баланс счёта увеличен на 0.01,1,0,1,0,0,1,0,N/A,PASS,N/A
+CHECK,Попытка записать возраст -1 при активном CHECK,1,0,0,0,0,0,0,23514,PASS,chk_customers_age_nonnegative

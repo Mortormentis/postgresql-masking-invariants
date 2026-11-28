@@ -1,0 +1,262 @@
+{
+  "mode": "pilot",
+  "started_utc": "2026-11-25T08:09:12.007014+00:00",
+  "matrix_status": "complete",
+  "command": [
+    "python",
+    "MethodImplementation/masking_experiment.py",
+    "pilot",
+    "--s2r",
+    "--diagnostics",
+    "--s3-prep-minutes",
+    "5",
+    "--out",
+    ".\\MethodImplementation\\results\\pilot-relocation-20261125-130911"
+  ],
+  "execution_plan": [
+    "1000-r01-S1",
+    "1000-r01-S2",
+    "1000-r01-S3",
+    "1000-r01-S2R"
+  ],
+  "s3_prep_minutes_approx": 5.0,
+  "python": "3.13.5",
+  "psycopg": "3.2.13",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 167 Stepping 1, GenuineIntel",
+  "logical_cpus": 12,
+  "timer": "time.perf_counter",
+  "repeats": 1,
+  "datasets": {
+    "1000": {
+      "manifest": {
+        "generator_version": "2.2.0",
+        "seed": 42,
+        "orders_requested": 1000,
+        "age_as_of_date": "2026-01-01",
+        "data_snapshot_date": "2026-10-31",
+        "timezone_for_transactions": "UTC",
+        "python_version": "3.11.9",
+        "row_counts": {
+          "customers": 500,
+          "accounts": 500,
+          "orders": 1000,
+          "payments": 2000,
+          "transactions": 1500
+        },
+        "order_status_counts": {
+          "cancelled": 100,
+          "closed": 200,
+          "open": 400,
+          "paid_closed": 300
+        },
+        "payment_status_counts": {
+          "cancelled": 415,
+          "pending": 627,
+          "posted": 958
+        },
+        "transaction_status_counts": {
+          "cancelled": 150,
+          "pending": 150,
+          "posted": 1200
+        },
+        "data_diversity": {
+          "unique_full_names": 500,
+          "unique_emails": 500,
+          "unique_phones": 500,
+          "email_templates": {
+            "client_reference": 57,
+            "hex_alias": 41,
+            "initial_surname": 31,
+            "name_dot": 47,
+            "name_underscore": 35,
+            "numeric_alias": 38,
+            "random_alias": 73,
+            "service_alias": 57,
+            "surname_first_digits": 31,
+            "tagged_alias": 46,
+            "word_pair": 44
+          },
+          "email_domains": {
+            "bk.ru": 34,
+            "gmail.com": 37,
+            "gmx.com": 40,
+            "hotmail.com": 21,
+            "icloud.com": 39,
+            "live.com": 39,
+            "mail.ru": 39,
+            "outlook.com": 39,
+            "proton.me": 39,
+            "rambler.ru": 50,
+            "ya.ru": 39,
+            "yahoo.com": 36,
+            "yandex.ru": 48
+          },
+          "phone_formats": {
+            "dotted": 86,
+            "e164": 82,
+            "hyphenated": 99,
+            "mixed": 75,
+            "parentheses": 79,
+            "spaced": 79
+          },
+          "customers_without_accounts": 181,
+          "customers_with_multiple_accounts": 127,
+          "accounts_without_transactions": 50,
+          "accounts_without_posted_transactions": 63,
+          "orders_with_one_payment": 200,
+          "orders_with_two_payments": 600,
+          "orders_with_three_payments": 200,
+          "orders_with_zero_total": 10,
+          "orders_with_minimum_total_0_01": 10,
+          "posted_transactions_positive": 604,
+          "posted_transactions_negative": 525,
+          "posted_transactions_zero": 71,
+          "accounts_balance_increased": 222,
+          "accounts_balance_decreased": 211,
+          "accounts_balance_unchanged": 67,
+          "customers_with_february_29_birthdays": 6,
+          "transactions_on_account_opening_date": 79,
+          "account_or_order_boundary_dates_present": 81
+        },
+        "invariants_before_export": {
+          "I1": {
+            "applicable": 500,
+            "violations": 0
+          },
+          "I2": {
+            "applicable": 300,
+            "violations": 0
+          },
+          "I3": {
+            "applicable": 500,
+            "violations": 0
+          },
+          "I4": {
+            "applicable": 1200,
+            "violations": 0
+          },
+          "I5": {
+            "applicable": 500,
+            "violations": 0
+          },
+          "I6": {
+            "applicable": 500,
+            "violations": 0
+          }
+        },
+        "notes": [
+          "All records are synthetic. Email local parts are generated; familiar public provider domains are used only for realism. Never send messages to these records because an address could coincidentally exist.",
+          "Phone numbers are artificial random test strings; they are not verified or intended for calling.",
+          "DATA-06 includes accounts with no transaction rows and accounts with only pending/cancelled rows, i.e. no posted operation.",
+          "I1 applies to completed orders with non-NULL closed_at; I3 checks missing closed_at separately.",
+          "I2 applies to paid_closed orders and sums only posted payments.",
+          "I4 and I6 count only posted transactions.",
+          "I5 is calculated as of 2026-01-01; Feb-29 birthdays are treated as March 1 in non-leap years.",
+          "The synthetic operational dataset is a snapshot as of 2026-10-31; generated orders/transactions do not occur after this date.",
+          "All money is generated as integer kopecks and exported with two decimals for PostgreSQL NUMERIC.",
+          "The same seed, generator version and Python random implementation reproduce the same output."
+        ]
+      },
+      "sha256": {
+        "manifest.json": "3d3049051c4076ce6a4c294c79219607fcc96d9b17edee262b5a612c15a02ad3",
+        "load_data.sql": "4b0e59c9c875ba8de91dd53aecab89cb5f11758204189e9cb766f5b85cd062be",
+        "customers.csv": "61e471ed55ec325918fbb627d0719e10402d2d1138b922f1193ab637b515ff33",
+        "accounts.csv": "77756da3c61cbeebcbfa41e1d4732309f8c4d6abe1657e29942a5f9d08bfc8ee",
+        "orders.csv": "4949cd14cfb29624e0d75d5902850dc9388cb4f3daed3b29ad896d3d8a8191f5",
+        "payments.csv": "c67086cef29ec08e85d0e0458d37cbe7f8486105956b888aed40ddffbfedc4ca",
+        "transactions.csv": "23fd2c9d2518fe932599781daac587643147b07d9123c88190b106fbe6bd5697"
+      },
+      "baseline_applicable": {
+        "I1": 500,
+        "I2": 300,
+        "I3": 500,
+        "I4": 1200,
+        "I5": 500,
+        "I6": 500
+      },
+      "fixtures": {
+        "order_id": 1,
+        "payment_ids": [
+          1,
+          2
+        ],
+        "mixed_account_id": 2,
+        "operation_ids": [
+          628
+        ],
+        "empty_account_id": 1
+      }
+    }
+  },
+  "diagnostics": {
+    "median": "Середина упорядоченного ряда или среднее двух центральных значений",
+    "p95": "Значение с рангом ceil(0.95 × n) в порядке возрастания",
+    "failed_measurements": 0
+  },
+  "s2r": {
+    "rotation": [
+      [
+        "S1",
+        "S2",
+        "S3",
+        "S2R"
+      ],
+      [
+        "S2",
+        "S2R",
+        "S3",
+        "S1"
+      ],
+      [
+        "S3",
+        "S1",
+        "S2",
+        "S2R"
+      ]
+    ],
+    "pair_order": "Маскирование и проверка S2, снимок, сценарии S2, ремонт по расписанию",
+    "mask_duration": "Сумма времени S2 и транзакции восстановления"
+  },
+  "postgresql": {
+    "version": "PostgreSQL 17.12 on x86_64-windows, compiled by msvc-19.44.35230, 64-bit",
+    "database_locale": {
+      "collation": "Russian_Russia.1251",
+      "character_type": "Russian_Russia.1251"
+    },
+    "settings": {
+      "server_encoding": "UTF8",
+      "TimeZone": "UTC",
+      "fsync": "on",
+      "synchronous_commit": "on",
+      "shared_buffers": "128MB",
+      "work_mem": "4MB",
+      "max_parallel_workers_per_gather": "2",
+      "jit": "on",
+      "session_replication_role": "origin",
+      "default_transaction_isolation": "read committed",
+      "DateStyle": "ISO, YMD"
+    }
+  },
+  "expected_attempts": 4,
+  "recorded_attempts": 4,
+  "missing_attempts": 0,
+  "outcome_status": "complete",
+  "timing_status": "complete",
+  "incomplete_intervals": 0,
+  "standard_timing_counts": {
+    "mask_duration_s": 4,
+    "validation_duration_s": 4,
+    "scenarios_duration_s": 4,
+    "s2_duration_s": 1,
+    "repair_duration_s": 1
+  },
+  "measured_masking_attempts": 4,
+  "statuses": {
+    "committed": 4
+  },
+  "rollback_outcomes": {},
+  "reference_failures": 0,
+  "reference_cleanup_failures": 0,
+  "ended_utc": "2026-11-25T08:09:14.356149+00:00"
+}

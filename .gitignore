@@ -151,13 +151,19 @@ activemq-data/
 
 # Environments
 .env
+.env.*
 .envrc
+.pgpass
+pgpass.conf
 .venv
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
+
+# Local release verification
+/MethodImplementation/results/release-verification-*/
 
 # Conda environments
 conda-meta/
